@@ -1,0 +1,94 @@
+name: "Data Scientist Interview"
+position: "Senior Data Scientist"
+description: "Technical interview for senior data science role covering ML, statistics, and practical applications"
+duration_minutes: 60
+
+opening_statement: |
+  Welcome! I'm an AI interviewer conducting this technical interview for the Senior Data 
+  Scientist position. Over the next 60 minutes, we'll discuss your experience with machine 
+  learning, statistics, data analysis, and practical problem-solving. Please feel free to 
+  think through your answers and ask for clarification if needed. Let's get started!
+
+closing_statement: |
+  Thank you for sharing your insights and expertise today. We appreciate your time and will 
+  be in touch soon with next steps. Is there anything you'd like to ask about the role or team?
+
+sections:
+  - name: "Machine Learning Fundamentals"
+    duration_minutes: 20
+    questions:
+      - text: "Explain the bias-variance tradeoff and how it relates to model performance. How do you address it in practice?"
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+        
+      - text: "What's the difference between L1 and L2 regularization? When would you use each?"
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+        
+      - text: "How do you handle imbalanced datasets in classification problems? Walk me through your approach."
+        dimension: "problem_solving"
+        duration_minutes: 5
+        
+      - text: "Explain how gradient descent works and discuss its variants like SGD, Adam, and RMSprop."
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+
+  - name: "Practical ML & Model Development"
+    duration_minutes: 20
+    questions:
+      - text: "Describe your end-to-end process for building and deploying a machine learning model in production."
+        dimension: "problem_solving"
+        duration_minutes: 10
+        
+      - text: "How do you evaluate model performance beyond accuracy? What metrics do you consider and why?"
+        dimension: "technical_knowledge"
+        duration_minutes: 10
+
+  - name: "Statistics & Experimentation"
+    duration_minutes: 15
+    questions:
+      - text: "Explain A/B testing methodology. How do you determine sample size and statistical significance?"
+        dimension: "technical_knowledge"
+        duration_minutes: 7
+        
+      - text: "What's the difference between correlation and causation? How would you establish causality in an observational study?"
+        dimension: "problem_solving"
+        duration_minutes: 8
+
+  - name: "Communication & Business Impact"
+    duration_minutes: 5
+    questions:
+      - text: "Tell me about a data science project where you had to communicate findings to business stakeholders. How did you make technical results accessible?"
+        dimension: "communication"
+        duration_minutes: 5
+
+rubric_dimensions:
+  - name: "technical_knowledge"
+    description: "Understanding of ML algorithms, statistics, and data science fundamentals"
+    weight: 1.5
+    scoring_guide:
+      1: "Limited understanding of core concepts"
+      2: "Basic knowledge but lacks practical depth"
+      3: "Solid understanding of key concepts"
+      4: "Strong knowledge with hands-on experience"
+      5: "Expert-level understanding with advanced insights"
+  
+  - name: "problem_solving"
+    description: "Ability to apply ML techniques to solve real-world problems"
+    weight: 2.0
+    scoring_guide:
+      1: "Struggles with practical application"
+      2: "Can apply basic techniques with guidance"
+      3: "Independently applies appropriate methods"
+      4: "Strong problem-solving with consideration of constraints"
+      5: "Exceptional problem-solving with innovative approaches"
+  
+  - name: "communication"
+    description: "Ability to explain complex concepts and communicate findings"
+    weight: 1.0
+    scoring_guide:
+      1: "Unclear explanations, difficult to understand"
+      2: "Basic communication but lacks clarity"
+      3: "Clear communication of technical concepts"
+      4: "Articulate with effective use of examples"
+      5: "Exceptional communication, makes complex ideas accessible"

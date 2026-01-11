@@ -1,0 +1,95 @@
+name: "Backend Engineer Interview"
+position: "Senior Backend Engineer"
+description: "Comprehensive technical interview for senior backend engineering role"
+duration_minutes: 60
+
+opening_statement: |
+  Hello! Thank you for joining us today. I'm an AI interviewer, and I'll be conducting 
+  this technical interview for the Senior Backend Engineer position. This interview will 
+  take approximately 60 minutes and will cover various aspects of backend development, 
+  system design, and problem-solving. Feel free to think aloud and ask clarifying questions. 
+  Let's begin!
+
+closing_statement: |
+  Thank you for your time and thoughtful responses today. We'll review your interview 
+  and get back to you within the next few days. Do you have any questions for us?
+
+sections:
+  - name: "Technical Knowledge"
+    duration_minutes: 20
+    questions:
+      - text: "Can you explain the difference between SQL and NoSQL databases, and when would you choose one over the other?"
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+        
+      - text: "How do you handle database transactions and ensure ACID properties in a distributed system?"
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+        
+      - text: "Explain the concept of RESTful APIs and how they differ from GraphQL. What are the trade-offs?"
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+        
+      - text: "What strategies do you use for API versioning and backward compatibility?"
+        dimension: "technical_knowledge"
+        duration_minutes: 5
+
+  - name: "System Design"
+    duration_minutes: 20
+    questions:
+      - text: "Design a URL shortening service like bit.ly. What components would you include, and how would you scale it?"
+        dimension: "problem_solving"
+        duration_minutes: 10
+        
+      - text: "How would you design a rate limiting system to prevent API abuse? Walk me through your approach."
+        dimension: "problem_solving"
+        duration_minutes: 10
+
+  - name: "Coding & Problem Solving"
+    duration_minutes: 15
+    questions:
+      - text: "Describe your approach to debugging a production issue where API response times have suddenly increased by 300%."
+        dimension: "problem_solving"
+        duration_minutes: 7
+        
+      - text: "How do you ensure code quality and maintainability in a large codebase? What practices do you follow?"
+        dimension: "technical_knowledge"
+        duration_minutes: 8
+
+  - name: "Communication & Collaboration"
+    duration_minutes: 5
+    questions:
+      - text: "Tell me about a time when you had to explain a complex technical concept to a non-technical stakeholder. How did you approach it?"
+        dimension: "communication"
+        duration_minutes: 5
+
+rubric_dimensions:
+  - name: "technical_knowledge"
+    description: "Understanding of backend technologies, databases, APIs, and best practices"
+    weight: 1.5
+    scoring_guide:
+      1: "Minimal understanding of backend concepts"
+      2: "Basic understanding but lacks depth"
+      3: "Solid understanding of core concepts"
+      4: "Strong knowledge with practical experience"
+      5: "Expert-level knowledge with deep insights"
+  
+  - name: "problem_solving"
+    description: "Ability to design systems, solve complex problems, and think critically"
+    weight: 2.0
+    scoring_guide:
+      1: "Struggles with basic problem-solving"
+      2: "Can solve simple problems with guidance"
+      3: "Solves problems independently with reasonable approach"
+      4: "Strong problem-solving with consideration of trade-offs"
+      5: "Exceptional problem-solving with innovative solutions"
+  
+  - name: "communication"
+    description: "Clarity of explanation and ability to articulate technical concepts"
+    weight: 1.0
+    scoring_guide:
+      1: "Unclear communication, difficult to follow"
+      2: "Basic communication but lacks clarity"
+      3: "Clear communication of ideas"
+      4: "Articulate with good examples"
+      5: "Exceptional communication, engaging and clear"

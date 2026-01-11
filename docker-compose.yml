@@ -1,0 +1,21 @@
+version: '3.8'
+
+services:
+  ai-interviewer:
+    build: .
+    container_name: ai-interview-assistant
+    env_file:
+      - .env
+    volumes:
+      - ./reports:/app/reports
+      - ./recordings:/app/recordings
+      - ./transcripts:/app/transcripts
+      - ./logs:/app/logs
+      - ./templates:/app/templates
+    command: >
+      --candidate-name "Test Candidate"
+      --position "Backend Engineer"
+      --platform webrtc
+      --meeting-url "http://localhost:8080"
+      --template backend-engineer
+    restart: unless-stopped

@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interview in Progress</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f5f5;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .header h1 {
+            margin-bottom: 10px;
+        }
+        
+        .timer {
+            font-size: 1.2em;
+            opacity: 0.9;
+        }
+        
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .question-card {
+            background: white;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: #667eea;
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9em;
+            margin-bottom: 20px;
+        }
+        
+        .question-text {
+            font-size: 1.4em;
+            color: #333;
+            margin-bottom: 30px;
+            line-height: 1.6;
+        }
+        
+        .answer-section {
+            background: #f9f9f9;
+            border-radius: 10px;
+            padding: 30px;
+        }
+        
+        textarea {
+            width: 100%;
+            min-height: 150px;
+            padding: 15px;
+            border: 2px solid #e0e0e0;
+            border-radius: 10px;
+            font-size: 16px;
+            font-family: inherit;
+            resize: vertical;
+            margin-bottom: 20px;
+        }
+        
+        textarea:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+        }
+        
+        button {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: #e0e0e0;
+            color: #333;
+        }
+        
+        .btn-voice {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        .btn-voice.recording {
+            background: #c0392b;
+            animation: pulse 1.5s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+        
+        button:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        button:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+            transform: none;
+        }
+        
+        .progress-bar {
+            background: #e0e0e0;
+            height: 8px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+        }
+        
+        .progress-fill {
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .audio-player {
+            margin: 20px 0;
+            display: none;
+        }
+        
+        audio {
+            width: 100%;
+        }
+        
+        .completion-card {
+            text-align: center;
+            padding: 60px 40px;
+        }
+        
+        .completion-card h2 {
+            color: #667eea;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+        }
+        
+        .completion-card p {
+            font-size: 1.2em;
+            color: #666;
+            margin-bottom: 30px;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .countdown {
+            font-size: 1.1em;
+            color: #e74c3c;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🎯 Interview in Progress</h1>
+            <div class="timer">Time Remaining: <span id="timeRemaining">3:00</span></div>
+        </div>
+        
+        <div id="questionCard" class="question-card">
+            <div class="progress-bar">
+                <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+            </div>
+            
+            <span class="section-badge" id="sectionBadge">Loading...</span>
+            
+            <div class="question-text" id="questionText">
+                Loading question...
+            </div>
+            
+            <div class="audio-player" id="audioPlayer">
+                <audio id="questionAudio" controls></audio>
+            </div>
+            
+            <div class="answer-section">
+                <textarea id="answerText" placeholder="Type your answer here or use voice recording..."></textarea>
+                
+                <div class="countdown" id="countdown" style="display: none;">
+                    Time remaining for this question: <span id="questionTimer">3:00</span>
+                </div>
+                
+                <div class="button-group">
+                    <button class="btn-voice" id="voiceBtn" onclick="toggleVoiceRecording()">
+                        🎤 Start Voice Answer
+                    </button>
+                    <button class="btn-secondary" id="skipBtn" onclick="skipQuestion()">
+                        Skip Question
+                    </button>
+                    <button class="btn-primary" id="submitBtn" onclick="submitAnswer()">
+                        Submit Answer
+                    </button>
+                </div>
+            </div>
+        </div>
+        
+        <div id="completionCard" class="question-card completion-card hidden">
+            <h2>🎉 Interview Completed!</h2>
+            <p>Thank you for completing the interview. Your responses have been recorded and will be reviewed shortly.</p>
+            <button class="btn-primary" onclick="window.location.href='/'">Return to Home</button>
+        </div>
+    </div>
+    
+    <script>
+        let sessionId = sessionStorage.getItem('session_id');
+        let candidateName = sessionStorage.getItem('candidate_name');
+        let isRecording = false;
+        let mediaRecorder = null;
+        let audioChunks = [];
+        let questionStartTime = null;
+        let questionTimerInterval = null;
+        
+        if (!sessionId) {
+            window.location.href = '/';
+        }
+        
+        // Load first question
+        loadQuestion();
+        
+        async function loadQuestion() {
+            try {
+                const response = await fetch(`/api/get-question/${sessionId}`);
+                const data = await response.json();
+                
+                if (!data.success) {
+                    throw new Error(data.error);
+                }
+                
+                if (data.completed) {
+                    showCompletion();
+                    return;
+                }
+                
+                // Update UI
+                document.getElementById('sectionBadge').textContent = data.section;
+                document.getElementById('questionText').textContent = data.question;
+                
+                // Update progress
+                const progress = (data.question_number / data.total_questions) * 100;
+                document.getElementById('progressFill').style.width = progress + '%';
+                
+                // Play audio if available
+                if (data.audio) {
+                    const audioPlayer = document.getElementById('audioPlayer');
+                    const audio = document.getElementById('questionAudio');
+                    audio.src = 'data:audio/wav;base64,' + data.audio;
+                    audioPlayer.style.display = 'block';
+                    audio.play();
+                }
+                
+                // Start question timer
+                startQuestionTimer(data.duration_minutes || 3);
+                
+                // Clear previous answer
+                document.getElementById('answerText').value = '';
+                
+            } catch (err) {
+                alert('Error loading question: ' + err.message);
+            }
+        }
+        
+        function startQuestionTimer(minutes) {
+            questionStartTime = Date.now();
+            const totalSeconds = minutes * 60;
+            
+            document.getElementById('countdown').style.display = 'block';
+            
+            if (questionTimerInterval) {
+                clearInterval(questionTimerInterval);
+            }
+            
+            questionTimerInterval = setInterval(() => {
+                const elapsed = Math.floor((Date.now() - questionStartTime) / 1000);
+                const remaining = totalSeconds - elapsed;
+                
+                if (remaining <= 0) {
+                    clearInterval(questionTimerInterval);
+                    document.getElementById('questionTimer').textContent = '0:00';
+                    alert('Time is up for this question!');
+                    return;
+                }
+                
+                const mins = Math.floor(remaining / 60);
+                const secs = remaining % 60;
+                document.getElementById('questionTimer').textContent = 
+                    `${mins}:${secs.toString().padStart(2, '0')}`;
+            }, 1000);
+        }
+        
+        async function toggleVoiceRecording() {
+            const btn = document.getElementById('voiceBtn');
+            
+            if (!isRecording) {
+                // Start recording
+                try {
+                    const stream = await navigator.mediaDevices.getUserMedia({ 
+                        audio: {
+                            echoCancellation: true,
+                            noiseSuppression: true,
+                            sampleRate: 16000
+                        } 
+                    });
+                    
+                    // Try to use a compatible codec
+                    let options = { mimeType: 'audio/webm;codecs=opus' };
+                    if (!MediaRecorder.isTypeSupported(options.mimeType)) {
+                        options = { mimeType: 'audio/webm' };
+                    }
+                    
+                    mediaRecorder = new MediaRecorder(stream, options);
+                    audioChunks = [];
+                    
+                    console.log('Recording with:', mediaRecorder.mimeType);
+                    
+                    mediaRecorder.ondataavailable = (event) => {
+                        if (event.data.size > 0) {
+                            audioChunks.push(event.data);
+                            console.log('Audio chunk received:', event.data.size, 'bytes');
+                        }
+                    };
+                    
+                    mediaRecorder.onstop = async () => {
+                        const audioBlob = new Blob(audioChunks, { type: mediaRecorder.mimeType });
+                        console.log('Total audio blob size:', audioBlob.size, 'bytes');
+                        console.log('Number of chunks:', audioChunks.length);
+                        
+                        if (audioBlob.size < 1000) {
+                            alert('Recording too short or empty. Please speak for at least 3 seconds.');
+                            return;
+                        }
+                        
+                        await transcribeAudio(audioBlob);
+                    };
+                    
+                    // Request data every 1 second to ensure we capture audio
+                    mediaRecorder.start(1000);
+                    isRecording = true;
+                    btn.textContent = '⏹️ Stop Recording (speak now!)';
+                    btn.classList.add('recording');
+                    
+                    // Show recording indicator
+                    alert('Recording started! Speak clearly into your microphone.');
+                } catch (err) {
+                    alert('Error accessing microphone: ' + err.message);
+                }
+            } else {
+                // Stop recording
+                mediaRecorder.stop();
+                mediaRecorder.stream.getTracks().forEach(track => track.stop());
+                isRecording = false;
+                btn.textContent = '🎤 Start Voice Answer';
+                btn.classList.remove('recording');
+            }
+        }
+        
+        async function transcribeAudio(audioBlob) {
+            try {
+                // Show loading state
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = true;
+                submitBtn.textContent = 'Transcribing...';
+                
+                const formData = new FormData();
+                formData.append('session_id', sessionId);
+                formData.append('audio', audioBlob, 'recording.webm');
+                
+                const response = await fetch('/api/transcribe-audio', {
+                    method: 'POST',
+                    body: formData
+                });
+                
+                const data = await response.json();
+                
+                if (data.success && data.transcript) {
+                    document.getElementById('answerText').value = data.transcript;
+                    
+                    // Auto-submit after transcription
+                    await submitAnswer();
+                } else {
+                    // If transcription failed, allow manual entry
+                    submitBtn.disabled = false;
+                    submitBtn.textContent = 'Submit Answer';
+                    if (data.note) {
+                        alert(data.note);
+                    }
+                }
+            } catch (err) {
+                const submitBtn = document.getElementById('submitBtn');
+                submitBtn.disabled = false;
+                submitBtn.textContent = 'Submit Answer';
+                alert('Error transcribing audio: ' + err.message);
+            }
+        }
+        
+        async function submitAnswer() {
+            const answer = document.getElementById('answerText').value.trim();
+            
+            if (!answer) {
+                alert('Please provide an answer before submitting.');
+                return;
+            }
+            
+            const btn = document.getElementById('submitBtn');
+            btn.disabled = true;
+            btn.textContent = 'Submitting...';
+            
+            try {
+                const response = await fetch('/api/submit-answer', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        session_id: sessionId,
+                        answer: answer
+                    })
+                });
+                
+                const data = await response.json();
+                
+                if (data.success) {
+                    // Load next question
+                    await loadQuestion();
+                } else {
+                    throw new Error(data.error);
+                }
+            } catch (err) {
+                alert('Error submitting answer: ' + err.message);
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Submit Answer';
+            }
+        }
+        
+        async function skipQuestion() {
+            if (confirm('Are you sure you want to skip this question?')) {
+                document.getElementById('answerText').value = 'Skipped';
+                await submitAnswer();
+            }
+        }
+        
+        function showCompletion() {
+            document.getElementById('questionCard').classList.add('hidden');
+            document.getElementById('completionCard').classList.remove('hidden');
+            
+            if (questionTimerInterval) {
+                clearInterval(questionTimerInterval);
+            }
+            
+            // Generate final report
+            fetch(`/api/finish-interview/${sessionId}`, {
+                method: 'POST'
+            }).then(response => response.json())
+              .then(data => {
+                  if (data.success) {
+                      console.log('Report generated:', data.report_path);
+                  }
+              });
+        }
+    </script>
+</body>
+</html>

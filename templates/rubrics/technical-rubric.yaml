@@ -1,0 +1,43 @@
+name: "Technical Interview Rubric"
+description: "Standard rubric for technical interviews"
+
+dimensions:
+  - name: "technical_knowledge"
+    description: "Depth and breadth of technical knowledge"
+    weight: 1.5
+    scoring_guide:
+      1: "Minimal technical knowledge, unable to answer basic questions"
+      2: "Limited knowledge, struggles with intermediate concepts"
+      3: "Adequate knowledge, can handle most technical questions"
+      4: "Strong technical knowledge with practical experience"
+      5: "Expert-level knowledge, demonstrates mastery and innovation"
+  
+  - name: "problem_solving"
+    description: "Analytical thinking and problem-solving approach"
+    weight: 2.0
+    scoring_guide:
+      1: "Cannot break down problems or propose solutions"
+      2: "Basic problem-solving with significant guidance needed"
+      3: "Can solve problems independently with reasonable approach"
+      4: "Strong analytical skills, considers trade-offs and alternatives"
+      5: "Exceptional problem-solver, innovative and comprehensive solutions"
+  
+  - name: "communication"
+    description: "Clarity and effectiveness of communication"
+    weight: 1.0
+    scoring_guide:
+      1: "Unclear, disorganized communication"
+      2: "Basic communication but lacks structure"
+      3: "Clear and organized communication"
+      4: "Articulate with good examples and structure"
+      5: "Exceptional communicator, engaging and persuasive"
+  
+  - name: "coding_skills"
+    description: "Code quality, best practices, and implementation ability"
+    weight: 1.5
+    scoring_guide:
+      1: "Cannot write functional code"
+      2: "Basic coding ability with many issues"
+      3: "Can write functional code with some best practices"
+      4: "Strong coding skills with clean, maintainable code"
+      5: "Exceptional code quality, exemplary practices"
